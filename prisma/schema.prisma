@@ -1,0 +1,19 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Booking {
+  id        Int    @id @default(autoincrement())
+  room      String @db.VarChar(20)
+  bookedBy  String @db.VarChar(100)
+  startHour Int
+  hours     Int
+  bookingCode String @unique @db.VarChar(20)
+  @@map("bookings")
+}
